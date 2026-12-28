@@ -1,6 +1,6 @@
 ﻿# EU TED Public Procurement & Tender Alerts MCP Server
 
-[![AgentGrid EU TED Procurement MCP connector](https://glama.ai/mcp/connectors/actor.apify.agentgrid--eu-ted-procurement-mcp/eu-ted-public-procurement-and-tender-monitor-mcp-api/badges/score.svg)](https://glama.ai/mcp/connectors/actor.apify.agentgrid--eu-ted-procurement-mcp/eu-ted-public-procurement-and-tender-monitor-mcp-api)
+[![AgentGrid EU TED Procurement MCP connector](https://glama.ai/mcp/connectors/io.github.octaviobottari/eu-ted-procurement-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.octaviobottari/eu-ted-procurement-mcp)
 
 Hosted, zero-browser, read-only **Model Context Protocol (MCP)** server backed by the official **European Union TED v3 API** (`api.ted.europa.eu/v3/notices/search`) with zero-duplicate incremental diffing (`diff_new_tenders`) and deadline-urgency Slack/Markdown digests.
 
