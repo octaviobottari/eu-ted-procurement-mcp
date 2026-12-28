@@ -1,0 +1,10 @@
+﻿{
+  "mcpServers": {
+    "eu-ted-procurement": {
+      "url": "https://agentgrid--eu-ted-procurement-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

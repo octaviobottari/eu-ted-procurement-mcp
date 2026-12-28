@@ -1,0 +1,20 @@
+﻿name: eu-ted-procurement-mcp
+description: Hosted read-only MCP server for official EU TED v3 public procurement tenders, CPV alerts, incremental diffs, and Slack/Markdown digests.
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    required:
+      - apifyUsername
+      - apifyToken
+    properties:
+      apifyUsername:
+        type: string
+        description: Apify Store username hosting the Actor.
+        default: "agentgrid"
+      apifyToken:
+        type: string
+        description: Your personal Apify API token for authentication.
+  url: "https://{apifyUsername}--eu-ted-procurement-mcp.apify.actor/mcp"
+  headers:
+    Authorization: "Bearer {apifyToken}"
