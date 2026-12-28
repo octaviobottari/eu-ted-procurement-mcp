@@ -3,9 +3,9 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Setup Guide (1 Minute)\n1. Create a **Header Auth** credential named `Apify Bearer Auth` (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Replace `agentgrid` in the HTTP Request node URL.\n3. Adjust `cpvCode` (e.g. `72000000` for IT) and `countryIso3` (e.g. `ESP`, `DEU`, `FRA`) in **Configure Tender Filter**.\n4. Connect Slack (and optionally store `updatedSeenIds` in a Data Store or Google Sheet for zero duplicates).",
-        "height": 240,
-        "width": 390
+        "content": "## Setup Guide (2 Minutes)\n1. **Create Apify credential:** Add a **Header Auth** credential in n8n named `Apify Bearer Auth` with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN` from your Apify Console.\n2. **Keep the hosted endpoint:** Leave the preconfigured URL in the HTTP Request node pointing at the hosted **EU TED Procurement MCP** endpoint over Streamable HTTP.\n3. **Configure your radar:** Open **Configure Tender Filter** and set your target `cpvCode` (for example `72000000` for IT services) and `countryIso3` (for example `ESP`, `DEU`, or `FRA`).\n4. **Enable deduplication:** Connect Slack to receive alerts and optionally persist `updatedSeenIds` in an n8n Data Table, Google Sheet, or database so previously notified notices are never sent twice.\n5. **Test before scheduling:** Run one manual execution to inspect the compact tender summaries before activating the daily schedule trigger.",
+        "height": 310,
+        "width": 380
       },
       "name": "Sticky Note - Setup",
       "type": "n8n-nodes-base.stickyNote",
@@ -17,9 +17,9 @@
     },
     {
       "parameters": {
-        "content": "## Zero-Duplicate Tender Radar\nQueries the official **EU TED v3 API** daily via MCP, filters out previously seen notices with `diff_new_tenders`, and posts a Slack alert **only when new matching tenders exist**.\n\n**Cost:** ~$0.006 per check ($6 / 1,000).",
-        "height": 180,
-        "width": 360
+        "content": "## Zero-Duplicate EU Tender Radar\nRuns daily to query the official **European Union TED v3 API** via MCP using `diff_new_tenders`, removing notices you already processed and keeping the payload compact for downstream AI scoring or Slack notifications.\n\n### What This Workflow Checks\n- Searches active public procurement notices filtered by CPV sector code and EU country.\n- Extracts notice titles, contracting authorities, submission deadlines, estimated budgets, and official TED links.\n- Routes through an IF node so Slack alerts fire **only when new matching tenders exist**, keeping your channel quiet on days with no changes.\n\n### Customization & Cost\nDuplicate this template per client or CPV vertical, or replace the Slack node with Notion, Airtable, or email. Upstream errors cost $0; checks cost approximately $0.006 per run.",
+        "height": 340,
+        "width": 420
       },
       "name": "Sticky Note - Logic",
       "type": "n8n-nodes-base.stickyNote",
